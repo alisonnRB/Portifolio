@@ -25,7 +25,7 @@ function Card({ project, index }: { project: Project; index: number }) {
   const reduced = useReducedMotion();
   const [selected, setSelected] = useState(false);
   const player = (index % 2) + 1;
-  const href = `/projects/${project.slug}/`;
+  const href = `/projects/${project.id}/`;
 
   const select = (event: MouseEvent) => {
     // Ctrl/Cmd+clique continua abrindo em nova aba.
@@ -38,21 +38,21 @@ function Card({ project, index }: { project: Project; index: number }) {
   return (
     <li>
       <Link href={href} onClick={select} className={`card card-p${player} ${selected ? "is-selected" : ""}`}>
-        <span className={`card-thumb ${project.cover ? "" : `card-poster poster-p${player}`}`}>
-          {project.cover ? <img src={project.cover} alt="" loading="lazy" /> : <b>{project.name}</b>}
+        <span className={`card-thumb ${project.capa ? "" : `card-poster poster-p${player}`}`}>
+          {project.capa ? <img src={project.capa} alt="" loading="lazy" /> : <b>{project.nome}</b>}
         </span>
 
         <span className="card-name">
           <small>{t(UI.project)}</small>
-          <strong>{project.name}</strong>
+          <strong>{project.nome}</strong>
         </span>
 
         <span className="card-desc">
           <small>{t(UI.description)}</small>
-          <span>{t(project.tagline)}</span>
+          <span>{t(project.resumo)}</span>
           <span className="card-chips">
             {project.skills.slice(0, 4).map((id) => (
-              <i key={id}>{SKILLS[id].name}</i>
+              <i key={id}>{SKILLS[id].nome}</i>
             ))}
           </span>
         </span>
@@ -61,7 +61,7 @@ function Card({ project, index }: { project: Project; index: number }) {
           {selected ? (
             <Sprite
               name={player === 1 ? "select1" : "select2"}
-              fps={16}
+              fps={15}
               loop={false}
               onDone={() => {
                 go(href);
@@ -84,22 +84,22 @@ function Card({ project, index }: { project: Project; index: number }) {
 export default function Works() {
   const { t } = useLang();
   const groups = [
-    { tier: "boss" as const, title: UI.boss, hint: UI.bossHint },
-    { tier: "side" as const, title: UI.side, hint: UI.sideHint },
-  ];
+    { destaque: true, title: UI.boss, hint: UI.bossHint },
+    { destaque: false, title: UI.side, hint: UI.sideHint },
+  ].filter((group) => PROJECTS.some((project) => !!project.destaque === group.destaque));
 
   return (
     <section id="works" className="works snap-start">
       <div className="container-wide">
         <h2 className="section-title reveal">{t(UI.title)}</h2>
         {groups.map((group) => (
-          <div key={group.tier} className="mt-10">
+          <div key={String(group.destaque)} className="mt-10">
             <h3 className="group-title">
               {t(group.title)} <span>{t(group.hint)}</span>
             </h3>
             <ul className="flex flex-col gap-4">
-              {PROJECTS.filter((project) => project.tier === group.tier).map((project, index) => (
-                <Card key={project.slug} project={project} index={index} />
+              {PROJECTS.filter((project) => !!project.destaque === group.destaque).map((project, index) => (
+                <Card key={project.id} project={project} index={index} />
               ))}
             </ul>
           </div>

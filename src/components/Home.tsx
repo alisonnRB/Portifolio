@@ -3,15 +3,19 @@
 import { useCallback, useEffect, useState } from "react";
 import Contact from "./sections/Contact";
 import Hero from "./sections/Hero";
+import Profile from "./sections/Profile";
 import Skills from "./sections/Skills";
 import Story from "./sections/Story";
 import Works from "./sections/Works";
 import Loader from "./ui/Loader";
 import Nav from "./ui/Nav";
+import { usePager } from "@/lib/usePager";
 
 export default function Home() {
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
+  // cenas: topo e capítulos da história; a partir da ficha a rolagem é livre
+  usePager("#home, [data-chapter]", "#profile");
 
   useEffect(() => {
     // Revela os blocos conforme entram na tela.
@@ -35,6 +39,7 @@ export default function Home() {
       <main>
         <Hero ready={ready} />
         <Story />
+        <Profile />
         <Works />
         <Skills />
         <Contact />

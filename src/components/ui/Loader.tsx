@@ -57,7 +57,7 @@ export default function Loader({ onReady }: { onReady: () => void }) {
 
   return (
     <div className={`loader ${state === "leaving" ? "is-leaving" : ""}`} role="status">
-      <Sprite name="runner" fps={24} className="w-28" />
+      <Sprite name="runner" fps={20} className="w-28" />
       <p>{t({ pt: "CARREGANDO...", en: "LOADING..." })}</p>
     </div>
   );

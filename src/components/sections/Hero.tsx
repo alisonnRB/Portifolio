@@ -3,19 +3,16 @@
 import { useState } from "react";
 import Parallax from "@/components/ui/Parallax";
 import Sprite from "@/components/ui/Sprite";
-import { PROFILE } from "@/lib/data/profile";
+import { releaseSheet } from "@/lib/engine";
 import { useLang } from "@/lib/i18n";
+import { perfil } from "../../../portfolio.config";
 
 const UI = {
   welcome: { pt: "BEM-VINDO AO MEU", en: "WELCOME TO MY" },
   portfolio: { pt: "PORTFÓLIO!", en: "PORTFOLIO!" },
-  role: { pt: "Desenvolvedor Full Stack", en: "Full Stack Developer" },
-  tagline: {
-    pt: "No GT-BAITA, trabalhando com identidade federada e OpenID Connect.",
-    en: "At GT-BAITA, working on federated identity and OpenID Connect.",
-  },
   works: { pt: "VER PROJETOS", en: "SEE MY WORK" },
   contact: { pt: "CONTATO", en: "CONTACT" },
+  resume: { pt: "CURRÍCULO", en: "RESUME" },
   scroll: { pt: "Rolar para a história", en: "Scroll to the story" },
 };
 
@@ -31,22 +28,26 @@ export default function Hero({ ready }: { ready: boolean }) {
       <Parallax image="dragon-3" ratio={8.54} height="24svh" bottom="2svh" duration={90} z={3} />
 
       <div className="hero-castle">
-        <Sprite name="castle" fps={11} className="h-full" />
+        <Sprite name="castle" fps={10} className="h-full" />
       </div>
 
       <div className="hero-dragon">
         <div className="float">
           <Sprite
             name={dragon}
-            fps={dragon === "dragonIntro" ? 24 : 20}
+            fps={dragon === "dragonIntro" ? 20 : 15}
             loop={dragon === "dragonIdle"}
             playing={ready}
             full
-            onDone={() => setDragon("dragonIdle")}
+            onDone={() => {
+              setDragon("dragonIdle");
+              setTimeout(() => releaseSheet("dragonIntro"), 1000);
+            }}
             className="w-full"
           />
-          <img src="/img/dragon-1.webp" alt="" className="hero-dragon-cloud" />
         </div>
+        <img src="/img/dragon-cover.webp" alt="" className="dragon-cloud dragon-cloud-back" />
+        <img src="/img/dragon-cover.webp" alt="" className="dragon-cloud dragon-cloud-front" />
       </div>
 
       <Parallax image="dragon-2" ratio={9.07} height="17svh" bottom="-3svh" duration={55} reverse z={6} />
@@ -58,9 +59,9 @@ export default function Hero({ ready }: { ready: boolean }) {
       </div>
 
       <div className="hero-copy">
-        <h1 className="hero-name">{PROFILE.name}</h1>
-        <p className="hero-role">{t(UI.role)}</p>
-        <p className="hero-tagline">{t(UI.tagline)}</p>
+        <h1 className="hero-name">{perfil.nome}</h1>
+        <p className="hero-role">{t(perfil.cargo)}</p>
+        <p className="hero-tagline">{t(perfil.chamada)}</p>
         <div className="flex flex-wrap gap-3 mt-4 hero-actions">
           <a href="#works" className="btn btn-red">
             {t(UI.works)}
@@ -68,6 +69,11 @@ export default function Hero({ ready }: { ready: boolean }) {
           <a href="#contact" className="btn btn-green">
             {t(UI.contact)}
           </a>
+          {perfil.curriculo && (
+            <a href={perfil.curriculo} download className="btn btn-dark">
+              {t(UI.resume)}
+            </a>
+          )}
         </div>
       </div>
 

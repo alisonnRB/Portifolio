@@ -24,7 +24,7 @@ const UI = {
 export default function ProjectView({ slug }: { slug: string }) {
   const { t } = useLang();
   const go = useIrisNavigate();
-  const index = PROJECTS.findIndex((project) => project.slug === slug);
+  const index = PROJECTS.findIndex((project) => project.id === slug);
   const project = PROJECTS[index];
   const previous = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
@@ -53,42 +53,48 @@ export default function ProjectView({ slug }: { slug: string }) {
       <article className="project-body">
         <div className="project-hero">
           <div>
-            <h1 className="section-title">{project.name}</h1>
-            <p className="project-tagline">{t(project.tagline)}</p>
+            <h1 className="section-title">{project.nome}</h1>
+            <p className="project-tagline">{t(project.resumo)}</p>
             <div className="flex flex-wrap gap-3 mt-5">
               {project.demo && (
                 <a className="btn btn-red" href={project.demo} target="_blank" rel="noreferrer">
                   {t(UI.demo)}
                 </a>
               )}
-              <a className="btn btn-dark" href={project.github} target="_blank" rel="noreferrer">
-                {t(UI.code)}
-              </a>
+              {project.github && (
+                <a className="btn btn-dark" href={project.github} target="_blank" rel="noreferrer">
+                  {t(UI.code)}
+                </a>
+              )}
             </div>
           </div>
           <div className="project-dancer">
-            <Sprite name={index % 2 === 0 ? "dance1" : "dance2"} fps={index % 2 === 0 ? 12 : 22} className="h-full" />
+            <Sprite name={index % 2 === 0 ? "dance1" : "dance2"} fps={index % 2 === 0 ? 10 : 15} className="h-full" />
           </div>
         </div>
 
-        {project.cover && (
+        {project.capa && (
           <div className="project-cover paper">
-            <img src={project.cover} alt={project.name} />
+            <img src={project.capa} alt={project.nome} />
           </div>
         )}
 
         <section className="project-sheet paper">
           <h2>{t(UI.about)}</h2>
-          {project.description.map((paragraph) => (
-            <p key={paragraph.pt}>{t(paragraph)}</p>
+          {project.descricao.map((paragraph, i) => (
+            <p key={i}>{t(paragraph)}</p>
           ))}
 
-          <h2>{t(UI.highlights)}</h2>
-          <ul className="highlights">
-            {project.highlights.map((item) => (
-              <li key={item.pt}>{t(item)}</li>
-            ))}
-          </ul>
+          {project.pontos && project.pontos.length > 0 && (
+            <>
+              <h2>{t(UI.highlights)}</h2>
+              <ul className="highlights">
+                {project.pontos.map((item, i) => (
+                  <li key={i}>{t(item)}</li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2>{t(UI.skills)}</h2>
           <ul className="skill-grid">
@@ -96,7 +102,7 @@ export default function ProjectView({ slug }: { slug: string }) {
               <li key={id}>
                 <span className="skill-static">
                   <SkillIcon id={id} />
-                  <span>{SKILLS[id].name}</span>
+                  <span>{SKILLS[id].nome}</span>
                 </span>
               </li>
             ))}
@@ -104,13 +110,13 @@ export default function ProjectView({ slug }: { slug: string }) {
         </section>
 
         <nav className="project-pager">
-          <Link href={`/projects/${previous.slug}/`} onClick={iris(`/projects/${previous.slug}/`)}>
+          <Link href={`/projects/${previous.id}/`} onClick={iris(`/projects/${previous.id}/`)}>
             <small>◀ {t(UI.previous)}</small>
-            {previous.name}
+            {previous.nome}
           </Link>
-          <Link href={`/projects/${next.slug}/`} onClick={iris(`/projects/${next.slug}/`)}>
+          <Link href={`/projects/${next.id}/`} onClick={iris(`/projects/${next.id}/`)}>
             <small>{t(UI.next)} ▶</small>
-            {next.name}
+            {next.nome}
           </Link>
         </nav>
       </article>

@@ -1,0 +1,74 @@
+.ribbon-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.ribbon {
+  position: relative;
+  margin: 0 clamp(0.6rem, 2vw, 1.4rem);
+  padding: 0.7rem clamp(0.9rem, 3vw, 2.4rem) 0.4rem;
+  border: 3px solid var(--color-ink);
+  background: linear-gradient(#f9ecc9, #e8d3a0);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.35);
+  font-size: clamp(1.45rem, 4.6vw, 3.4rem);
+  color: var(--color-brick);
+  text-align: center;
+  text-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.ribbon > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* pontas dobradas da faixa */
+.ribbon::before,
+.ribbon::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 24%;
+  width: clamp(1.4rem, 4vw, 3rem);
+  height: 100%;
+  background: #c9a96a;
+  border: 3px solid var(--color-ink);
+}
+
+.ribbon::before {
+  right: calc(100% - 0.7rem);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%);
+}
+
+.ribbon::after {
+  left: calc(100% - 0.7rem);
+  clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%);
+}
+
+.ribbon-star {
+  font-size: clamp(1.2rem, 3vw, 2.4rem);
+  color: #ffd34d;
+  text-shadow: 2px 3px 0 var(--color-ink);
+  animation: ribbon-star 3s ease-in-out infinite;
+}
+
+.ribbon-star:last-child {
+  animation-delay: -1.5s;
+}
+
+@keyframes ribbon-star {
+  0%,
+  100% {
+    transform: rotate(-20deg) scale(0.9);
+  }
+  50% {
+    transform: rotate(25deg) scale(1.2);
+  }
+}
+
+@media (max-width: 520px) {
+  .ribbon-star {
+    display: none;
+  }
+}

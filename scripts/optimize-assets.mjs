@@ -120,6 +120,13 @@ for (const name of ["map-works", "map-project"]) {
   await sharp(src(`backgrounds/${name}.png`)).blur(3).webp({ quality: 80 }).toFile(out(`img/${name}.webp`));
 }
 
+// Nuvem mais densa que a do cenário: esconde de fato a base cortada da cauda do dragão.
+{
+  const { data, info } = await sharp(src("backgrounds/dragon-4.png")).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 3; i < data.length; i += 4) data[i] = Math.min(255, data[i] * 3);
+  await sharp(data, { raw: info }).webp({ quality: 86, alphaQuality: 95 }).toFile(out("img/dragon-cover.webp"));
+}
+
 for (const name of ["modern-space", "catche-beer", "lumen", "work-coffee"]) {
   await sharp(src(`backgrounds/cover-${name}.png`)).resize(960, 540).webp({ quality: 80 }).toFile(out(`covers/${name}.webp`));
 }

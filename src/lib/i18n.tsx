@@ -3,7 +3,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 export type Lang = "pt" | "en";
-export type Text = { pt: string; en: string };
+/** Uma string vale para os dois idiomas. */
+export type Text = string | { pt: string; en: string };
 
 const KEY = "lang";
 const listeners = new Set<() => void>();
@@ -53,5 +54,5 @@ export function useLang() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   }, [lang]);
 
-  return { lang, t: (text: Text) => text[lang] };
+  return { lang, t: (text: Text) => (typeof text === "string" ? text : text[lang]) };
 }

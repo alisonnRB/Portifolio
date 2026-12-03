@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { drawFrame, fitCanvas, loadSheet, type Sheet } from "@/lib/engine";
+import { drawFrame, fitCanvas, frameAt, loadSheet, type Sheet } from "@/lib/engine";
 import { useReducedMotion, useVisible } from "@/lib/hooks";
 import { SPRITES, type SpriteName } from "@/lib/sprites.generated";
 
@@ -59,7 +59,7 @@ export default function Sprite({ name, fps, loop = true, playing = true, full = 
 
     const tick = (now: number) => {
       start ??= now;
-      const elapsed = Math.floor(((now - start) / 1000) * fps);
+      const elapsed = frameAt((now - start) / 1000, fps);
       if (!loop && elapsed >= meta.count) {
         frame = meta.count - 1;
         draw();

@@ -51,7 +51,7 @@ const CHAPTERS: Chapter[] = [
 const UI = {
   start: { pt: "COMEÇAR", en: "START" },
   skip: { pt: "Pular história", en: "Skip story" },
-  works: { pt: "VER PROJETOS", en: "SEE MY WORK" },
+  profile: { pt: "VER MINHA FICHA", en: "SEE MY FILE" },
   chapter: { pt: "Capítulo", en: "Chapter" },
 };
 
@@ -65,6 +65,8 @@ export default function Story() {
   // Margem negativa: os sprites da Hilda só são baixados quando a pessoa rola até a história.
   const near = useVisible(sectionRef, "-10% 0px");
   const visible = useVisible(sectionRef, "-25% 0px");
+  // só vale a pena liberar a memória quando a história ficou bem para trás
+  const around = useVisible(sectionRef, "180% 0px");
   const reduced = useReducedMotion();
   const { current, previous } = state;
   const chapter = CHAPTERS[current];
@@ -83,8 +85,15 @@ export default function Story() {
   }, [near, reduced]);
 
   useEffect(() => {
+    if (!around) director.current?.release();
+  }, [around]);
+
+  useEffect(() => {
     // A coreografia só começa quando a seção está de fato na tela.
-    if (visible) director.current?.goto(chapter.form);
+    // A pequena espera ignora capítulos que só passaram pela tela.
+    if (!visible) return;
+    const timer = setTimeout(() => director.current?.goto(chapter.form), 220);
+    return () => clearTimeout(timer);
   }, [visible, chapter.form]);
 
   useEffect(() => {
@@ -125,8 +134,8 @@ export default function Story() {
           </button>
         )}
         {index === CHAPTERS.length - 1 && (
-          <a className="btn btn-red" href="#works">
-            {t(UI.works)}
+          <a className="btn btn-red" href="#profile">
+            {t(UI.profile)}
           </a>
         )}
       </div>
@@ -172,7 +181,7 @@ export default function Story() {
               />
             ))}
           </div>
-          <a className="story-skip" href="#works">
+          <a className="story-skip" href="#profile">
             {t(UI.skip)}
           </a>
         </div>

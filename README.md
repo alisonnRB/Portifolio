@@ -31,15 +31,16 @@ npm run lint && npm run typecheck
 
 ## Onde editar o conteúdo
 
-| O quê | Arquivo |
-|---|---|
-| Projetos | `src/lib/data/projects.ts` |
-| Habilidades | `src/lib/data/skills.ts` |
-| Contatos | `src/lib/data/profile.ts` |
-| Textos da história | `src/components/sections/Story.tsx` |
-| Coreografia da Hilda | `src/lib/hildaDirector.ts` |
+Quase tudo está em **[portfolio.config.ts](portfolio.config.ts)**: perfil, contatos, currículo, jornada, skills e projetos.
 
-Todo texto tem versão `pt` e `en`. O idioma segue o navegador, pode ser trocado no topo e forçado no link com `?lang=en`.
+- Esconder um projeto ou skill: `mostrar: false`
+- Mudar a ordem: mova o bloco
+- Currículo: coloque o PDF em `public/curriculo.pdf` e preencha `curriculo: "/curriculo.pdf"`
+- Imagem de um projeto: coloque em `public/covers/` e preencha `capa`
+
+Fora dele: textos da história em `src/components/sections/Story.tsx` e coreografia da Hilda em `src/lib/hildaDirector.ts`.
+
+Todo texto aceita `{ pt, en }` ou uma string única. O idioma segue o navegador, pode ser trocado no topo e forçado no link com `?lang=en`.
 
 ## Sprites e imagens
 

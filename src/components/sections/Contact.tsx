@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Sprite from "@/components/ui/Sprite";
-import { PROFILE } from "@/lib/data/profile";
 import { useLang } from "@/lib/i18n";
+import { perfil } from "../../../portfolio.config";
 
 const UI = {
   title: { pt: "VAMOS JOGAR NO MESMO TIME?", en: "WANT ME ON YOUR TEAM?" },
@@ -14,7 +14,6 @@ const UI = {
   mail: { pt: "ENVIAR E-MAIL", en: "SEND E-MAIL" },
   copy: { pt: "Copiar e-mail", en: "Copy e-mail" },
   copied: { pt: "Copiado!", en: "Copied!" },
-  place: { pt: "Rio Grande do Sul, Brasil", en: "Rio Grande do Sul, Brazil" },
   top: { pt: "Voltar ao topo", en: "Back to top" },
   credits: {
     pt: "Homenagem de fã. Cuphead e sua arte pertencem ao Studio MDHR; projeto sem fins comerciais.",
@@ -28,7 +27,7 @@ export default function Contact() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(perfil.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -45,34 +44,34 @@ export default function Contact() {
         <p>{t(UI.text)}</p>
 
         <div className="flex flex-wrap justify-center gap-3">
-          <a className="btn btn-red" href={`mailto:${PROFILE.email}`}>
+          <a className="btn btn-red" href={`mailto:${perfil.email}`}>
             {t(UI.mail)}
           </a>
-          <a className="btn btn-green" href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+          <a className="btn btn-green" href={perfil.linkedin} target="_blank" rel="noreferrer">
             LINKEDIN
           </a>
-          <a className="btn btn-dark" href={PROFILE.github} target="_blank" rel="noreferrer">
+          <a className="btn btn-dark" href={perfil.github} target="_blank" rel="noreferrer">
             GITHUB
           </a>
         </div>
 
         <p className="contact-mail">
-          <span>{PROFILE.email}</span>
+          <span>{perfil.email}</span>
           <button type="button" onClick={copy}>
             {copied ? t(UI.copied) : t(UI.copy)}
           </button>
         </p>
-        <p className="contact-place">{t(UI.place)}</p>
+        <p className="contact-place">{t(perfil.local)}</p>
       </div>
 
       <footer className="footer">
         <div className="footer-track" aria-hidden="true">
           <div className="footer-runner">
-            <Sprite name="runner" fps={24} className="w-full" />
+            <Sprite name="runner" fps={20} className="w-full" />
           </div>
         </div>
         <p>
-          © {PROFILE.name} · {t(UI.credits)}
+          © {perfil.nome} · {t(UI.credits)}
         </p>
         <a href="#home">{t(UI.top)} ▲</a>
       </footer>

@@ -32,3 +32,25 @@ export function useVisible(ref: RefObject<Element | null>, rootMargin = "0px") {
 
   return visible;
 }
+
+/** Vira true na primeira vez que o elemento aparece (para animações de entrada). */
+export function useSeen(ref: RefObject<Element | null>, threshold = 0.15) {
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { threshold },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref, threshold]);
+
+  return seen;
+}

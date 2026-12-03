@@ -1,4 +1,4 @@
-import { drawFrame, fitCanvas, loadSheet, type Sheet } from "./engine";
+import { drawFrame, fitCanvas, frameAt, loadSheet, releaseSheet, type Sheet } from "./engine";
 import { SPRITES, type SpriteName } from "./sprites.generated";
 
 export type Form = "none" | "idle" | "gemini" | "moon" | "die";
@@ -37,6 +37,8 @@ type Bounds = { offLeft: number; offRight: number };
 type Step = {
   clip: Clip;
   fps: number;
+  /** como a Hilda está quando o passo termina; "arriving" = acabou de entrar voando */
+  after: Form | "arriving";
   /** segundos; sem valor = fica em loop até a próxima ordem */
   duration?: number;
   /** toca uma vez e para no último frame */
@@ -50,42 +52,47 @@ const easeIn = (p: number) => p ** 3;
 const easeInOut = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 const seconds = (clip: SpriteName, fps: number) => SPRITES[clip].count / fps;
 
+// Todas as taxas dividem 60 Hz (10, 12, 15, 20): cada desenho fica o mesmo tempo na tela.
 const SETTLED: Record<Exclude<Form, "none">, Step> = {
-  idle: { clip: "hildaIdle", fps: 20 },
-  gemini: { clip: "hildaGemini", fps: 11 },
-  moon: { clip: "hildaMoon", fps: 16 },
-  die: { clip: "hildaDie", fps: 12 },
+  idle: { clip: "hildaIdle", fps: 15, after: "idle" },
+  gemini: { clip: "hildaGemini", fps: 10, after: "gemini" },
+  moon: { clip: "hildaMoon", fps: 12, after: "moon" },
+  die: { clip: "hildaDie", fps: 10, after: "die" },
 };
 
 /** Entra voando pela direita, rindo. */
 const enter: Step = {
   clip: "hildaIntro",
-  fps: 22,
-  duration: 0.9,
+  fps: 15,
+  after: "arriving",
+  duration: 1.4,
   x: (p, { offRight }) => offRight * (1 - easeOut(p)),
 };
 
 /** Vira uma bola e dispara para a esquerda. */
 const dashOut: Step = {
   clip: "hildaClose",
-  fps: 30,
-  duration: seconds("hildaClose", 30),
+  fps: 15,
+  after: "none",
+  duration: seconds("hildaClose", 15),
   once: true,
   x: (p, { offLeft }) => (p < 0.6 ? 0 : offLeft * easeIn((p - 0.6) / 0.4)),
 };
 
 const transform: Step = {
   clip: "hildaTransform",
-  fps: 22,
-  duration: seconds("hildaTransform", 22),
+  fps: 15,
+  after: "moon",
+  duration: seconds("hildaTransform", 15),
   once: true,
   x: (p) => -MORPH_OFFSET * (1 - easeInOut(p)),
 };
 
 const untransform: Step = {
   clip: "hildaUntransform",
-  fps: 28,
-  duration: seconds("hildaUntransform", 28),
+  fps: 20,
+  after: "idle",
+  duration: seconds("hildaUntransform", 20),
   once: true,
   x: (p) => -MORPH_OFFSET * easeInOut(p),
 };
@@ -93,23 +100,23 @@ const untransform: Step = {
 const isMoon = (form: Form) => form === "moon" || form === "die";
 
 /** Monta a coreografia para sair da forma atual e chegar na desejada. */
-function choreography(from: Form, to: Form): Step[] {
+function choreography(from: Step["after"], to: Form): Step[] {
   if (to === "none") {
-    return isMoon(from) ? [{ ...SETTLED.idle, duration: 0.05, puff: true }, dashOut] : [dashOut];
+    if (from === "none") return [];
+    return from !== "arriving" && isMoon(from) ? [{ ...SETTLED.idle, duration: 0.05, puff: true }, dashOut] : [dashOut];
   }
   const settle: Step = { ...SETTLED[to], puff: true };
+  const arrival: Step[] =
+    to === "idle" ? [SETTLED.idle] : to === "moon" ? [{ ...transform, puff: true }, SETTLED.moon] : [settle];
 
-  if (from === "none") {
-    return to === "idle" ? [enter, SETTLED.idle] : [enter, settle];
-  }
-  if (isMoon(from)) {
-    return isMoon(to) ? [settle] : [untransform, settle];
-  }
+  if (from === "arriving") return arrival;
+  if (from === "none") return [enter, ...arrival];
+  if (from === to) return [SETTLED[to]];
+  if (isMoon(from)) return isMoon(to) ? [settle] : [untransform, settle];
   if (to === "die") return [settle];
 
-  const leave: Step[] = from === "gemini" ? [{ ...dashOut, puff: true }] : [dashOut];
-  if (to === "moon") return [...leave, enter, { ...transform, puff: true }, SETTLED.moon];
-  return [...leave, enter, settle];
+  const leave: Step = from === "gemini" ? { ...dashOut, puff: true } : dashOut;
+  return [leave, enter, ...arrival];
 }
 
 export class HildaDirector {
@@ -122,7 +129,7 @@ export class HildaDirector {
   private clock = 0;
   private last: number | null = null;
   private raf = 0;
-  private form: Form = "none";
+  private target: Form = "none";
   private running = false;
   private reduced = false;
   private resize: ResizeObserver;
@@ -137,6 +144,7 @@ export class HildaDirector {
     (Object.keys(PLACEMENT) as Clip[]).forEach((clip) => {
       if (this.sheets.has(clip)) return;
       loadSheet(clip).then((sheet) => {
+        if (!this.running || !sheet.frames[0].width) return;
         this.sheets.set(clip, sheet);
         this.draw();
       });
@@ -148,9 +156,8 @@ export class HildaDirector {
   }
 
   goto(form: Form) {
-    if (form === this.form) return;
-    const from = this.form;
-    this.form = form;
+    if (form === this.target) return;
+    this.target = form;
 
     if (this.reduced) {
       this.queue = [];
@@ -161,16 +168,28 @@ export class HildaDirector {
       return;
     }
 
-    // Uma ordem nova interrompe a anterior: nada fica travado nem empilhado.
-    this.queue = choreography(from, form);
+    if (this.step?.duration !== undefined) {
+      // No meio de uma manobra: ela termina e só então a Hilda muda de rumo (sem saltos).
+      this.queue = choreography(this.step.after, form);
+      return;
+    }
+    this.queue = choreography(this.step?.after ?? "none", form);
     this.next();
     this.draw();
   }
 
+  /** Solta os bitmaps quando a história sai da tela; start() carrega de novo. */
+  release() {
+    this.stop();
+    this.sheets.clear();
+    (Object.keys(PLACEMENT) as Clip[]).forEach(releaseSheet);
+  }
+
   start() {
-    this.preload();
-    if (this.running) return;
+    const wasRunning = this.running;
     this.running = true;
+    this.preload();
+    if (wasRunning) return;
     this.last = null;
     this.raf = requestAnimationFrame(this.tick);
   }
@@ -231,7 +250,7 @@ export class HildaDirector {
     this.drawClip(step.clip, this.frameFor(step), anchorX + offsetX * unit, anchorY + bob * unit, unit);
 
     if (this.puffTime !== null) {
-      const frame = Math.floor(this.puffTime * 24);
+      const frame = frameAt(this.puffTime, 20);
       if (frame < SPRITES.hildaPuff.count) this.drawClip("hildaPuff", frame, anchorX, anchorY, unit);
       else this.puffTime = null;
     }
@@ -239,7 +258,7 @@ export class HildaDirector {
 
   private frameFor(step: Step) {
     const { count } = SPRITES[step.clip];
-    const frame = Math.floor(this.stepTime * step.fps);
+    const frame = frameAt(this.stepTime, step.fps);
     return step.once ? Math.min(frame, count - 1) : frame % count;
   }
 
