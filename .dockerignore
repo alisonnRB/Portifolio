@@ -1,0 +1,12 @@
+.git
+.next
+out
+node_modules
+assets-source
+.env*
+*.log
+*.tsbuildinfo
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md

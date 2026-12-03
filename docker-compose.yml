@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      target: production
+      args:
+        SITE_URL: ${SITE_URL:-}
+    image: alison-portifolio:latest
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+
+  # docker compose --profile dev up dev
+  dev:
+    profiles: [dev]
+    build:
+      context: .
+      target: dev
+    user: node
+    ports:
+      - "${DEV_PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
