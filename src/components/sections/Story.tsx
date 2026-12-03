@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import Parallax from "@/components/ui/Parallax";
 import { HildaDirector, type Form } from "@/lib/hildaDirector";
 import { useReducedMotion, useVisible } from "@/lib/hooks";
@@ -48,6 +48,9 @@ const CHAPTERS: Chapter[] = [
   },
 ];
 
+/** Deslocamento horizontal mínimo (px) para o dedo trocar de capítulo. */
+const SWIPE_DISTANCE = 45;
+
 const UI = {
   start: { pt: "COMEÇAR", en: "START" },
   skip: { pt: "Pular história", en: "Skip story" },
@@ -61,6 +64,7 @@ export default function Story() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const director = useRef<HildaDirector | null>(null);
   const markers = useRef<(HTMLDivElement | null)[]>([]);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const [state, setState] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null });
   // Margem negativa: os sprites da Hilda só são baixados quando a pessoa rola até a história.
   const near = useVisible(sectionRef, "-10% 0px");
@@ -114,6 +118,23 @@ export default function Story() {
 
   const goTo = (index: number) => markers.current[index]?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
 
+  // No toque, arrastar para os lados também passa a história: esquerda avança, direita volta.
+  const onTouchStart = ({ touches }: TouchEvent) => {
+    // dois dedos é zoom, não swipe
+    swipe.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+  };
+
+  const onTouchEnd = ({ changedTouches }: TouchEvent) => {
+    const from = swipe.current;
+    swipe.current = null;
+    if (!from) return;
+    const dx = changedTouches[0].clientX - from.x;
+    const dy = changedTouches[0].clientY - from.y;
+    if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    const next = current - Math.sign(dx);
+    if (next >= 0 && next < CHAPTERS.length) goTo(next);
+  };
+
   const panel = (index: number, leaving: boolean) => {
     const item = CHAPTERS[index];
     return (
@@ -156,7 +177,12 @@ export default function Story() {
         />
       ))}
 
-      <div className="sticky top-0 h-[100svh] overflow-hidden story-sky">
+      <div
+        className="sticky top-0 h-[100svh] overflow-hidden story-sky"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={() => (swipe.current = null)}
+      >
         <Parallax image="hilda-1" ratio={2.054} height="100svh" bottom="-6svh" duration={150} offset={25} z={1} />
         <Parallax image="hilda-2" ratio={9.83} height="30svh" duration={90} z={2} />
         <Parallax image="hilda-3" ratio={24.12} height="17svh" duration={70} z={3} />

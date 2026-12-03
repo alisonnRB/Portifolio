@@ -25,6 +25,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* No celular o `clip` do body não basta: qualquer animação que passe da borda
+     alarga a página. Precisa cortar num elemento de dentro. */
+  main {
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3 {
@@ -428,6 +434,8 @@
 
   .story-sky {
     background: #e0763f url("/img/hilda-sky.webp") center / cover;
+    /* o arrasto vertical rola a página; o horizontal troca de capítulo (Story) */
+    touch-action: pan-y pinch-zoom;
   }
 
   .story-panel {
