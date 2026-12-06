@@ -21,7 +21,7 @@ export const perfil: Perfil = {
   github: "https://github.com/alisonnRB",
   linkedin: "https://www.linkedin.com/in/alisonrbatista/",
   // PDFs em public/. Um por idioma; "" = sem botão de currículo.
-  curriculo: "",
+  curriculo: { pt: "/curriculo-alison-batista.pdf", en: "/resume-alison-batista.pdf" },
   cargo: { pt: "Desenvolvedor Backend Python · IAM", en: "Python Backend Developer · IAM" },
   chamada: {
     pt: "Construo a CAFe 2.0 no GT-BAITA (IFRS + RNP) com OpenID Federation e contribuo com projetos open source de identidade digital.",
