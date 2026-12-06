@@ -8,8 +8,8 @@ export type Perfil = {
   email: string;
   github: string;
   linkedin: string;
-  /** caminho de um PDF em public/ (ex.: "/curriculo.pdf"). Vazio = sem botão de currículo. */
-  curriculo: string;
+  /** PDF em public/, um por idioma (ex.: { pt: "/curriculo.pdf", en: "/resume.pdf" }). Vazio = sem botão. */
+  curriculo: Text;
   cargo: Text;
   chamada: Text;
   local: Text;

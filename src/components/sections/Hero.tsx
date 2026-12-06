@@ -70,7 +70,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             {t(UI.contact)}
           </a>
           {perfil.curriculo && (
-            <a href={perfil.curriculo} download className="btn btn-dark">
+            <a href={t(perfil.curriculo)} download className="btn btn-dark">
               {t(UI.resume)}
             </a>
           )}

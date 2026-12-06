@@ -16,10 +16,10 @@ const CHAPTERS: Chapter[] = [
   },
   {
     form: "idle",
-    title: { pt: "UM DEV FULL STACK", en: "A FULL STACK DEV" },
+    title: { pt: "UM DEV BACKEND", en: "A BACKEND DEV" },
     text: {
-      pt: "Sou o Álison, técnico em informática e estudante de Análise e Desenvolvimento de Sistemas no IFRS. Gosto de criar soluções intuitivas, unindo código limpo e design cuidadoso.",
-      en: "I'm Álison, an IT technician studying Systems Analysis and Development at IFRS. I like building intuitive solutions that blend clean code with thoughtful design.",
+      pt: "Sou o Álison, desenvolvedor backend Python, técnico em informática e estudante de Análise e Desenvolvimento de Sistemas no IFRS. Gosto de resolver problemas difíceis com código limpo e bem testado.",
+      en: "I'm Álison, a Python backend developer, IT technician and Systems Analysis and Development student at IFRS. I like solving hard problems with clean, well-tested code.",
     },
   },
   {
@@ -34,8 +34,8 @@ const CHAPTERS: Chapter[] = [
     form: "moon",
     title: { pt: "O QUE ANDO FAZENDO?", en: "WHAT AM I UP TO?" },
     text: {
-      pt: "Atuo no GT-BAITA com identidade federada e OpenID Connect. Também construo APIs em Python e PHP, interfaces em React e ambientes inteiros em Docker.",
-      en: "I work at GT-BAITA on federated identity and OpenID Connect. I also build Python and PHP APIs, React interfaces and whole environments in Docker.",
+      pt: "No GT-BAITA, construo a CAFe 2.0 com OpenID Federation e contribuo com o SDK de identidade do governo italiano. Nas horas vagas, faço produtos completos com React, Next.js e Laravel.",
+      en: "At GT-BAITA I build CAFe 2.0 with OpenID Federation and contribute to the Italian government's identity SDK. In my spare time I ship full products with React, Next.js and Laravel.",
     },
   },
   {

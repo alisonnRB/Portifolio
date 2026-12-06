@@ -117,7 +117,7 @@ export default function Profile() {
 
               <div className="file-actions">
                 {perfil.curriculo && (
-                  <a className="btn btn-red btn-small" href={perfil.curriculo} download>
+                  <a className="btn btn-red btn-small" href={t(perfil.curriculo)} download>
                     {t(UI.resume)}
                   </a>
                 )}

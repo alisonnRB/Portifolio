@@ -17,9 +17,9 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:8080");
 
-const title = "Álison Batista · Desenvolvedor Full Stack";
+const title = "Álison Batista · Desenvolvedor Backend Python e IAM";
 const description =
-  "Portfólio de Álison Batista, desenvolvedor full stack no GT-BAITA: React, Python, PHP, Docker e OpenID Connect, em animação frame a frame.";
+  "Portfólio de Álison Batista, desenvolvedor backend Python e identidade digital (OpenID Federation, OIDC, SAML) no GT-BAITA, com projetos full stack em React, Next.js e Laravel.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
