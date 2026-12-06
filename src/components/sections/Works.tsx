@@ -17,6 +17,8 @@ const UI = {
   sideHint: { pt: "Sites e experimentos", en: "Sites and experiments" },
   project: { pt: "PROJETO", en: "PROJECT" },
   description: { pt: "DESCRIÇÃO", en: "DESCRIPTION" },
+  demo: { pt: "VER AO VIVO", en: "LIVE DEMO" },
+  code: { pt: "CÓDIGO", en: "CODE" },
 };
 
 function Card({ project, index }: { project: Project; index: number }) {
@@ -77,6 +79,20 @@ function Card({ project, index }: { project: Project; index: number }) {
           )}
         </span>
       </Link>
+      {(project.demo || project.github) && (
+        <div className="card-links">
+          {project.demo && (
+            <a className="btn btn-red btn-small" href={project.demo} target="_blank" rel="noreferrer">
+              ▶ {t(UI.demo)}
+            </a>
+          )}
+          {project.github && (
+            <a className="btn btn-dark btn-small" href={project.github} target="_blank" rel="noreferrer">
+              {t(UI.code)}
+            </a>
+          )}
+        </div>
+      )}
     </li>
   );
 }

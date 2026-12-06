@@ -416,6 +416,7 @@ export const projetos: Projeto<SkillId>[] = [
     ],
     skills: ["python", "flask", "sqlalchemy", "postgresql", "openidfed", "openid", "saml", "satosa", "keycloak", "terraform", "docker", "gitlab"],
     demo: "https://gt-baita.ifrs.edu.br",
+    capa: "/covers/cafe-2.jpg",
   },
   {
     id: "open-source",
@@ -444,6 +445,7 @@ export const projetos: Projeto<SkillId>[] = [
     ],
     skills: ["python", "openidfed", "openid", "satosa", "pytest", "git"],
     github: "https://github.com/italia/spid-cie-oidc-django/pull/333",
+    capa: "/covers/open-source.jpg",
   },
   {
     id: "ihm",
@@ -473,6 +475,7 @@ export const projetos: Projeto<SkillId>[] = [
     skills: ["react", "vite", "javascript", "php", "websocket", "mysql", "postgresql", "keycloak", "openid", "docker", "nginx"],
     github: "https://github.com/alisonnRB/IHM",
     demo: "https://ihm-teal.vercel.app",
+    capa: "/covers/ihm.jpg",
   },
   {
     id: "lookjean",
@@ -498,6 +501,7 @@ export const projetos: Projeto<SkillId>[] = [
     skills: ["laravel", "php", "react", "tailwind", "mariadb", "nginx", "docker"],
     github: "https://github.com/alisonnRB/LookJean",
     demo: "https://lookjean.onrender.com",
+    capa: "/covers/lookjean.jpg",
   },
   {
     id: "palabraria",
@@ -523,6 +527,7 @@ export const projetos: Projeto<SkillId>[] = [
     skills: ["laravel", "php", "react", "sass", "mariadb", "docker"],
     github: "https://github.com/alisonnRB/palabraria",
     demo: "https://palabraria.vercel.app",
+    capa: "/covers/palabraria.jpg",
   },
   {
     id: "color-analist",
@@ -548,6 +553,7 @@ export const projetos: Projeto<SkillId>[] = [
     skills: ["laravel", "php", "vue", "sass", "vite", "docker", "nginx"],
     github: "https://github.com/alisonnRB/Color-Analist",
     demo: "https://color-analist.vercel.app",
+    capa: "/covers/color-analist.jpg",
   },
   {
     id: "my-quest",
@@ -573,6 +579,7 @@ export const projetos: Projeto<SkillId>[] = [
     skills: ["angular", "typescript", "node", "express", "gemini", "tailwind", "vitest", "docker"],
     github: "https://github.com/alisonnRB/myQuest",
     demo: "https://my-quest-iota.vercel.app",
+    capa: "/covers/my-quest.jpg",
   },
   {
     id: "lights",
@@ -594,6 +601,7 @@ export const projetos: Projeto<SkillId>[] = [
     skills: ["react", "javascript", "webgl", "vite", "vitest", "docker"],
     github: "https://github.com/alisonnRB/Lights",
     demo: "https://lights-five-smoky.vercel.app",
+    capa: "/covers/lights.jpg",
   },
   {
     id: "catche-beer",
@@ -697,20 +705,6 @@ export const projetos: Projeto<SkillId>[] = [
     ],
     skills: ["openid", "keycloak", "php", "laravel", "mysql", "docker", "terraform", "gitlab"],
     github: "https://github.com/alisonnRB/Desafio-Projeto-de-Pesquisa",
-  },
-  {
-    id: "homologador",
-    nome: "Homologador",
-    destaque: false,
-    mostrar: false,
-    resumo: { pt: "Cadastro e homologação de atributos.", en: "Attribute registration and approval." },
-    descricao: [
-      {
-        pt: "Aplicação web em que usuários submetem atributos e homologadores aprovam ou rejeitam cada solicitação com parecer e histórico.",
-        en: "A web app where users submit attributes and reviewers approve or reject each request with notes and history.",
-      },
-    ],
-    skills: ["python", "fastapi", "typescript", "postgresql", "jwt", "docker", "pytest"],
-    github: "https://github.com/alisonnRB/homologador",
+    capa: "/covers/oidc.jpg",
   },
 ];

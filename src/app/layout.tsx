@@ -13,6 +13,7 @@ const luckiest = localFont({
 // Usada para montar os links absolutos da prévia ao compartilhar o site.
 const siteUrl =
   process.env.SITE_URL ||
+  (process.env.VERCEL_ENV === "production" ? "https://alisonbatista.vercel.app" : "") ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:8080");
