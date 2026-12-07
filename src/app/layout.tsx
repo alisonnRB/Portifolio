@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "@fontsource-variable/maven-pro";
 import "./globals.css";
 import TransitionProvider from "@/components/ui/Transition";
@@ -32,6 +33,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#262626" };
 
+// O script de métricas só existe quando o site está hospedado na Vercel.
+const onVercel = !!process.env.VERCEL;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" className={luckiest.variable}>
@@ -41,6 +45,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
         <TransitionProvider>{children}</TransitionProvider>
         <div className="film" aria-hidden="true" />
+        {onVercel && (
+          <>
+            {/* Vercel Web Analytics: visitas, páginas, origem e país, sem cookies. */}
+            <Script id="vercel-analytics" strategy="afterInteractive">
+              {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}
+            </Script>
+            <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+          </>
+        )}
       </body>
     </html>
   );
